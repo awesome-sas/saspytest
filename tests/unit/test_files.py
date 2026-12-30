@@ -2,6 +2,8 @@
 Unit tests for file handling utilities.
 """
 
+from unittest.mock import patch
+
 import pytest
 
 from saspytest.files import upload_file, download_file, submit_sas_file
@@ -102,12 +104,12 @@ class TestSubmitSasFile:
         with pytest.raises(UnicodeDecodeError):
             submit_sas_file(mock_sas, sas_file)
 
-    def test_propagates_read_error(self, mock_sas, tmp_path, mocker):
+    def test_propagates_read_error(self, mock_sas, tmp_path):
         sas_file = tmp_path / "unreadable.sas"
         sas_file.write_text("data test; run;", encoding="utf-8")
-        mocker.patch("pathlib.Path.read_text", side_effect=PermissionError("denied"))
-        with pytest.raises(PermissionError, match="denied"):
-            submit_sas_file(mock_sas, sas_file)
+        with patch("pathlib.Path.read_text", side_effect=PermissionError("denied")):
+            with pytest.raises(PermissionError, match="denied"):
+                submit_sas_file(mock_sas, sas_file)
 
     def test_accepts_empty_file(self, mock_sas, tmp_path):
         sas_file = tmp_path / "empty.sas"

@@ -16,9 +16,8 @@ The normal user workflow is:
 pip install saspytest
 ```
 
-You need Python 3.11 or later, a SAS deployment that saspy can access, Java for
-IOM connections, and pandas 3.0 or later for the `get_dataset_as_df()` helper.
-See the [Support Policy](SUPPORT.md) for the tested Python versions and SAS
+You need Python 3.11 or later, a SAS deployment that saspy can access, and Java for
+IOM connections. See the [Support Policy](SUPPORT.md) for the tested Python versions and SAS
 configuration limitations.
 
 ## Configure SAS Execution environment

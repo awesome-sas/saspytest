@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "saspytest"
-version = "1.0.0"
+version = "2.0.0"
 description = "pytest support library for SAS testing with saspy"
 readme = "docs/README.md"
 requires-python = ">=3.11"
@@ -26,14 +26,11 @@ classifiers = [
 dependencies = [
     "saspy>=5.0.0",
     "pytest>=6.0.0",
-    "pandas>=3.0.0",
-    "pytest-mock>=3.17.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=6.0.0",
-    "pytest-mock",
     "black",
     "flake8",
     "pylint",

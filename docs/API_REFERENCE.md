@@ -30,7 +30,6 @@ from saspytest import (
     assert_record_count,
     assert_columns_exist,
     assert_datasets_equal,
-    get_dataset_as_df,
 )
 ```
 
@@ -437,16 +436,6 @@ assert_datasets_equal(sas, "SASPYTEST_ORIGINAL", "SASPYTEST_COPY")
 assert_datasets_equal(sas, "SASPYTEST_EXPECTED", "SASPYTEST_ACTUAL", criterion=0.001)
 ```
 
-#### `get_dataset_as_df(sas, dataset, libref="WORK")`
-Get a SAS dataset as a pandas DataFrame.
-
-**Returns:** `pandas.DataFrame`
-
-```python
-df = get_dataset_as_df(sas, "mydata")
-assert len(df) == 100
-assert df["age"].mean() > 18
-```
 
 ---
 

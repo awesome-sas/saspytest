@@ -51,7 +51,6 @@ from .datasets import (
     assert_record_count,
     assert_columns_exist,
     assert_datasets_equal,
-    get_dataset_as_df,
 )
 
 __all__ = [
@@ -84,5 +83,4 @@ __all__ = [
     "assert_record_count",
     "assert_columns_exist",
     "assert_datasets_equal",
-    "get_dataset_as_df",
 ]

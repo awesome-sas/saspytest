@@ -6,7 +6,7 @@ libraries, and data structures.
 """
 
 import math
-from typing import Any, List, Optional
+from typing import List, Optional
 import uuid
 
 import saspy
@@ -356,24 +356,3 @@ def assert_datasets_equal(
                 "SAS returned no PROC COMPARE listing. Submission log:\n" + result["LOG"].strip()
             )
         raise AssertionError(f"{summary}\n{detail}")
-
-
-def get_dataset_as_df(sas: saspy.SASsession, dataset: str, libref: str = "WORK") -> Any:
-    """
-    Get a SAS dataset as a pandas DataFrame.
-
-    Args:
-        sas: SAS session instance
-        dataset: Dataset name
-        libref: Library reference (default: WORK)
-
-    Returns:
-        pandas.DataFrame: Dataset contents
-
-    Example:
-        >>> df = get_dataset_as_df(sas, "test")
-        >>> assert len(df) == 5
-    """
-    validate_sas_identifier(dataset, "dataset")
-    validate_sas_identifier(libref, "libref", max_length=8)
-    return sas.sd2df(dataset, libref)

@@ -12,7 +12,19 @@
         "ms-python.black-formatter",
         "ms-python.flake8",
         "ms-python.pylint"
-      ]
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python3",
+        "python-envs.workspaceSearchPaths": [],
+        "python.analysis.extraPaths": [
+          "${workspaceFolder}/src"
+        ],
+        "python.testing.pytestArgs": [
+          "tests/unit"
+        ],
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false
+      }
     }
   }
 }

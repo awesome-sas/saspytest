@@ -25,7 +25,7 @@ Skills live under `agents/skills/<name>/SKILL.md`.
 - Log assertion rules (`result["LOG"]`, not `sas.saslog()`)
 - Fixture reference (`sas_session`, `clean_sas_workspace`, `require_new_sas_session`)
 - Full assertion API (log, dataset, macro, library, file utilities)
-- Test patterns (simple side-by-side, macro, program, dataset comparison, parametrized, DataFrame)
+- Test patterns (simple side-by-side, macro, program, dataset comparison, parametrized)
 - How to run tests
 - Common pitfalls
 
