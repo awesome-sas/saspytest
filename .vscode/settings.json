@@ -1,4 +1,9 @@
 {
+    "python.defaultInterpreterPath": "/usr/local/bin/python3",
+    "python-envs.workspaceSearchPaths": [],
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/src"
+    ],
     "python.testing.pytestArgs": [
         "tests/unit"
     ],
