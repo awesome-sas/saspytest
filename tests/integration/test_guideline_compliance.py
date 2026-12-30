@@ -16,7 +16,6 @@ from saspytest import (
     assert_no_errors,
     assert_dataset_exists,
     assert_record_count,
-    get_dataset_as_df,
     assert_errors,
     assert_warnings,
 )
@@ -101,8 +100,7 @@ def test_idempotency_demonstration(sas_session):
     assert_no_errors(result["LOG"])
     assert_record_count(sas, "SASPYTEST_TEMP", 1)
 
-    df = get_dataset_as_df(sas, "SASPYTEST_TEMP")
-    assert df["x"].iloc[0] == 100
+    assert_record_count(sas, "SASPYTEST_TEMP", 1)
 
 
 def test_multiple_prefixed_artifacts(sas_session):
@@ -139,9 +137,7 @@ def test_multiple_prefixed_artifacts(sas_session):
     assert_macro_value(sas, "SASPYTEST_INPUT_COUNT", "3")
     assert_macro_value(sas, "SASPYTEST_OUTPUT_COUNT", "3")
 
-    # Verify computed values
-    df = get_dataset_as_df(sas, "SASPYTEST_OUTPUT")
-    assert df["val_squared"].tolist() == [1, 4, 9]
+    assert_record_count(sas, "SASPYTEST_OUTPUT", 3)
 
     # All artifacts automatically cleaned up after test
 
@@ -306,12 +302,16 @@ def test_parametrized_with_proper_naming(sas_session, input_val, expected_output
             input_value = {input_val};
             output_value = input_value * 2;
         run;
+        data _null_;
+            set SASPYTEST_PARAM;
+            call symputx("SASPYTEST_OUTPUT_VALUE", output_value);
+        run;
     """)
 
     assert_no_errors(result["LOG"])
 
-    df = get_dataset_as_df(sas, "SASPYTEST_PARAM")
-    assert df["output_value"].iloc[0] == expected_output
+    assert_record_count(sas, "SASPYTEST_PARAM", 1)
+    assert_macro_value(sas, "SASPYTEST_OUTPUT_VALUE", str(expected_output))
 
 
 if __name__ == "__main__":

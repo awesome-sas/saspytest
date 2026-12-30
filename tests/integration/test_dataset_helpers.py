@@ -12,7 +12,6 @@ from saspytest import (
     assert_library_exists,
     assert_no_errors,
     assert_record_count,
-    get_dataset_as_df,
 )
 from saspytest.session import cleanup_test_artifacts
 
@@ -185,24 +184,6 @@ def test_dataset_comparison_character_diagnostics_with_custom_message(sas_sessio
     message = str(error.value).lower()
     assert "proc compare diagnostics:" in message
     assert "text" in message and "alpha" in message and "beta" in message
-
-
-def test_get_dataset_as_df_reads_empty_dataset(sas_session):
-    """Validate DataFrame conversion for a valid zero-row dataset."""
-    sas = sas_session
-    sas.submit("""
-        data SASPYTEST_DF_EMPTY;
-            length value 8;
-            stop;
-        run;
-        """)
-
-    frame = get_dataset_as_df(sas, "SASPYTEST_DF_EMPTY")
-    assert frame.empty
-    assert list(frame.columns) == ["value"]
-
-    with pytest.raises(Exception):  # saspy raises a connection-specific error for missing data.
-        get_dataset_as_df(sas, "SASPYTEST_MISSING")
 
 
 def test_cleanup_removes_prefixed_datasets_and_macro_variables(sas_session):

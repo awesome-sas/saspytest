@@ -11,7 +11,6 @@ from saspytest.datasets import (
     assert_record_count,
     assert_columns_exist,
     assert_datasets_equal,
-    get_dataset_as_df,
 )
 
 
@@ -263,7 +262,6 @@ class TestAssertDatasetsEqual:
         assert listing in message
         assert "listall" in mock_sas.submit.call_args.args[0]
         mock_sas.saslog.assert_not_called()
-        mock_sas.sd2df.assert_not_called()
 
     def test_missing_listing_reports_current_submission_log(self, mock_sas):
         mock_sas.symget.side_effect = ["1", "1", "32768"]
@@ -275,23 +273,3 @@ class TestAssertDatasetsEqual:
         assert "SYSINFO=32768" in str(error.value)
         assert "ERROR: comparison failed" in str(error.value)
         mock_sas.saslog.assert_not_called()
-
-
-class TestGetDatasetAsDf:
-    def test_returns_dataframe(self, mock_sas):
-        expected_df = {"col1": [1, 2]}
-        mock_sas.sd2df.return_value = expected_df
-        result = get_dataset_as_df(mock_sas, "mydata")
-        assert result == expected_df
-        mock_sas.sd2df.assert_called_once_with("mydata", "WORK")
-
-    def test_custom_libref(self, mock_sas):
-        mock_sas.sd2df.return_value = None
-        get_dataset_as_df(mock_sas, "mydata", libref="USER")
-        mock_sas.sd2df.assert_called_once_with("mydata", "USER")
-
-    def test_rejects_invalid_dataset_identifier(self, mock_sas):
-        with pytest.raises(ValueError, match="dataset"):
-            get_dataset_as_df(mock_sas, "my.data")
-
-        mock_sas.sd2df.assert_not_called()

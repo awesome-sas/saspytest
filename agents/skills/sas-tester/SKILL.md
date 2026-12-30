@@ -30,7 +30,6 @@ from saspytest import (
     assert_library_exists,
     assert_macro_value,
     assert_macro_exists,
-    get_dataset_as_df,
     submit_sas_file,
     upload_file,
     download_file,
@@ -270,7 +269,6 @@ test artifacts but does not reset SYSCC or SYSERR.
 | `assert_record_count(sas, dataset, expected_count, libref="WORK", msg=None)` | Assert number of observations |
 | `assert_columns_exist(sas, dataset, columns, libref="WORK", msg=None)` | Assert specific columns exist |
 | `assert_datasets_equal(sas, dataset1, dataset2, libref1="WORK", libref2="WORK", msg=None, *, criterion=None)` | Compare datasets with optional absolute numeric tolerance and mismatch diagnostics (PROC COMPARE) |
-| `get_dataset_as_df(sas, dataset, libref="WORK")` | Return dataset as pandas DataFrame |
 
 ### Macro Assertions (`saspytest.macros`)
 
@@ -391,9 +389,9 @@ def test_doubling(sas_session, input_val, expected):
     assert_macro_value(sas_session, "SASPYTEST_RESULT", str(expected))
 ```
 
-### 7.6 Larger-project value checks with `get_dataset_as_df`
+### 7.6 Larger-project dataset value checks
 ```python
-from saspytest import get_dataset_as_df
+from saspytest import assert_record_count, assert_columns_exist
 
 def test_values(sas_session):
     sas_session.submit("""
@@ -401,9 +399,8 @@ def test_values(sas_session):
             id = 1; name = "Alice"; score = 95; output;
         run;
     """)
-    df = get_dataset_as_df(sas_session, "SASPYTEST_DATA")
-    assert len(df) == 1
-    assert df["score"].iloc[0] == 95
+    assert_record_count(sas_session, "SASPYTEST_DATA", 1)
+    assert_columns_exist(sas_session, "SASPYTEST_DATA", ["id", "name", "score"])
 ```
 
 ---

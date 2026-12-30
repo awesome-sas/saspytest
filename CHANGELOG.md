@@ -2,7 +2,8 @@
 
 User-visible changes to `saspytest` are recorded here and in GitHub Releases.
 
-## Unreleased
+## 2.0.0 - 2026-12-30
+- Breaking change: remove the pandas dependency and the `get_dataset_as_df()` API.
 - Add optional keyword-only `criterion` to `assert_datasets_equal` for absolute
   numeric tolerance while preserving default comparison behavior.
 - Include PROC COMPARE mismatch diagnostics in dataset comparison failures,

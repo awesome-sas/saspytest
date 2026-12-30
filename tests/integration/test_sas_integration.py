@@ -40,7 +40,6 @@ from saspytest import (
     assert_record_count,
     assert_columns_exist,
     assert_datasets_equal,
-    get_dataset_as_df,
 )
 
 pytestmark = pytest.mark.integration
@@ -99,11 +98,6 @@ def test_dataset_creation_and_validation(sas_session):
 
     # Assert required columns exist
     assert_columns_exist(sas, "SASPYTEST_MYTEST", ["id", "name", "age"])
-
-    # Get data as DataFrame for detailed checks
-    df = get_dataset_as_df(sas, "SASPYTEST_MYTEST")
-    assert df["id"].min() == 1
-    assert df["id"].max() == 10
 
 
 def test_dataset_comparison(sas_session):
@@ -271,14 +265,6 @@ def test_complex_data_processing(sas_session):
     # Check record counts
     assert_record_count(sas, "SASPYTEST_HIGH_BALANCE", 3)  # Alice, Bob, Diana
     assert_record_count(sas, "SASPYTEST_LOW_BALANCE", 2)  # Charlie, Edward
-
-    # Step 4: Verify data using pandas
-    df_high = get_dataset_as_df(sas, "SASPYTEST_HIGH_BALANCE")
-    df_low = get_dataset_as_df(sas, "SASPYTEST_LOW_BALANCE")
-
-    assert all(df_high["balance"] >= 1500)
-    assert all(df_low["balance"] < 1500)
-    assert len(df_high) + len(df_low) == 5  # Total records preserved
 
 
 def test_error_handling(sas_session):

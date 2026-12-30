@@ -16,9 +16,6 @@ best-effort until they are added to the CI matrix.
 ## SAS And saspy
 
 - `saspy>=5.0.0` is required.
-- `pandas>=3.0.0` is required because `get_dataset_as_df()` is part of the stable
-  public API and returns a pandas DataFrame. This is a saspytest requirement;
-  pandas is not required by saspy's base installation.
 - The target SAS deployment must be reachable through a saspy-supported
   configuration. saspytest does not provide or pin a SAS server version.
 - IOM connections require Java and the proprietary SAS client components

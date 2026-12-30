@@ -33,7 +33,7 @@ in [Contributing](../CONTRIBUTING.md).
   - [Row Counts](#row-counts)
   - [Column Checks](#column-checks)
   - [Comparing Datasets](#comparing-datasets)
-  - [Converting to pandas](#converting-to-pandas)
+  - [Using DataFrames](#using-dataframes)
 - [Macro Variable Assertions](#macro-variable-assertions)
 - [File Utilities](#file-utilities)
   - [Uploading and Downloading Files](#uploading-and-downloading-files)
@@ -62,7 +62,7 @@ pip install -e ".[dev]"
 - **Python 3.11+**
 - A working [saspy](https://sassoftware.github.io/saspy/configuration.html) configuration that can connect to your SAS deployment
 - **Java** (required by saspy for IOM connections)
-- **pandas 3.0+** (required by `get_dataset_as_df()`)
+- **pandas** (optional; install `saspy[pandas]` to use saspy's `sd2df()` conversion)
 
 > saspytest does **not** bundle proprietary SAS JARs. You must provide your own SAS deployment and configure saspy accordingly. `sascfg_personal.py` belongs to saspy; `saspytest_config.py` is saspytest's separate auto-discovered project configuration convention.
 
@@ -559,27 +559,39 @@ the displayed differences to 50 per variable per BY group and 500 total, but all
 values are still compared. See the [API reference](API_REFERENCE.md#assert_datasets_equalsas-dataset1-dataset2-libref1work-libref2work-msgnone--criterionnone)
 for details.
 
-### Converting to pandas
+### Using DataFrames
 
-Pull a SAS dataset into a pandas DataFrame for further analysis:
+For detailed value checks, use saspy's `sd2df()` method directly. pandas is an
+optional saspy dependency and is not required by saspytest itself:
+
+```bash
+pip install "saspy[pandas]"
+```
 
 ```python
-from saspytest import get_dataset_as_df
-
 def test_data_values(sas_session):
     sas_session.submit("""
-        data work.SASPYTEST_PANDAS;
-            do i = 1 to 5;
-                value = i * 10;
-                output;
-            end;
+        data work.SASPYTEST_VALUES;
+            id = 1; name = "Alice"; score = 95; output;
+            id = 2; name = "Bob";   score = 72; output;
+            id = 3; name = "Carol"; score = 40; output;
         run;
     """)
 
-    df = get_dataset_as_df(sas_session, "SASPYTEST_PANDAS")
-    assert len(df) == 5
-    assert df["value"].sum() == 150
+    df = sas_session.sd2df("SASPYTEST_VALUES", "WORK")
+
+    assert len(df) == 3
+    assert df["score"].sum() == 207
+
+    grades = dict(zip(df["name"].str.strip(), df["score"]))
+    assert grades["Alice"] == 95
+    assert grades["Bob"] == 72
+    assert grades["Carol"] == 40
 ```
+
+`sd2df()` is provided by saspy and returns a pandas DataFrame. pandas and its
+version requirements are managed by the optional saspy extra; saspytest does
+not install or export a pandas conversion helper.
 
 ---
 
@@ -677,7 +689,6 @@ from saspytest import (
     assert_columns_exist,
     assert_macro_value,
     submit_sas_file,
-    get_dataset_as_df,
 )
 
 
@@ -756,12 +767,15 @@ run;
     result = submit_sas_file(sas_session, program)
     assert_no_errors(result["LOG"])
 
-    df = get_dataset_as_df(sas_session, "SASPYTEST_OUTPUT")
-    grades = dict(zip(df["name"].str.strip(), df["grade"].str.strip()))
+    df = sas_session.sd2df("SASPYTEST_OUTPUT", "WORK")
 
-    assert grades["Alice"] == "A"
-    assert grades["Bob"] == "C"
-    assert grades["Carol"] == "F"
+    grades = dict(zip(df["name"].str.strip(), df["grade"].str.strip()))
+    assert len(df) == 3
+    assert grades == {
+        "Alice": "A",
+        "Bob": "C",
+        "Carol": "F",
+    }
 
 
 def test_etl_sets_status_macro(sas_session, tmp_path):

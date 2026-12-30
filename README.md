@@ -34,7 +34,6 @@ project, or `uv pip install saspytest` in an existing environment.
 - Python 3.11+
 - A working [saspy](https://sassoftware.github.io/saspy/) configuration that can connect to your SAS deployment
 - Java (required by saspy for IOM connections)
-- pandas 3.0+ (required by saspytest's `get_dataset_as_df()` helper)
 
 > **Note:** saspytest does **not** bundle proprietary SAS JARs for IOM connections. You must provide your own SAS deployment and configure saspy accordingly. `sascfg_personal.py` is saspy's configuration file; `saspytest_config.py` is saspytest's separate auto-discovered project configuration convention. See the [Getting Started guide](docs/GETTING_STARTED.md).
 
