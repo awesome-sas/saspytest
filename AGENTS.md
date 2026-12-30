@@ -42,7 +42,7 @@ scripts/check_code.py  # Code quality runner (black + flake8)
 
 ## Code Style
 
-- Formatter: **black**, line length **100**, targets py311–py313
+- Formatter: **black**, line length **100**, targets py311 (the compatibility floor)
 - Linter: **flake8**
 - Min Python: **3.11**
 - Run `python scripts/check_code.py` before committing

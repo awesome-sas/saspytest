@@ -9,9 +9,9 @@ details.
 
 ## Python
 
-The package metadata requires Python 3.11 or later. Version 1.0 is tested in CI
-on Python 3.11, 3.12, and 3.13. Newer Python versions may work, but they are
-best-effort until they are added to the CI matrix.
+The package metadata requires Python 3.11 or later. CI tests Python 3.11,
+3.12, 3.13, 3.14, and 3.15. Python 3.14 and 3.15 are included as additional
+tested versions and do not change the Python 3.11 compatibility floor.
 
 ## SAS And saspy
 
