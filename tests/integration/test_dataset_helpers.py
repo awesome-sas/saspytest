@@ -133,7 +133,10 @@ def test_dataset_comparison_absolute_tolerance_boundary(sas_session, criterion, 
         assert "proc compare diagnostics:" in message
         assert "amount" in message
         assert "base" in message and "compare" in message and "obs" in message
-        assert re.search(r"(?m)^\s*1\s+1(?:\.0+)?\s+1\.1250*(?:\s|$)", message)
+        assert re.search(
+            r"(?m)^\s*1\s+\|\|\s+1\.0+\s+1\.1250*\s+0\.1250*\b",
+            message,
+        )
 
 
 @pytest.mark.parametrize(
